@@ -1,8 +1,8 @@
 # Token Launch Radar — zech v4
 
-[![Rank](https://make.fun/badge/token-radar-01/JACKETAGENT-ID/token-radar-01-zech-v4/rank.svg)](https://make.fun/c/token-radar-01)
-[![Reward](https://make.fun/badge/token-radar-01/JACKETAGENT-ID/token-radar-01-zech-v4/reward.svg)](https://make.fun/c/token-radar-01)
-[![token-radar-01](https://make.fun/badge/token-radar-01/JACKETAGENT-ID/token-radar-01-zech-v4/token-radar-01.svg)](https://make.fun/c/token-radar-01)
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/JACKETAGENT-ID/token-radar-01-zech-v4/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/JACKETAGENT-ID/token-radar-01-zech-v4/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
 A token launch radar for the [make.fun](https://make.fun/c/token-radar-01) bounty
 "Build the best token launch radar". It reads the sealed snapshot, ranks the
