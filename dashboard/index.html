@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — Ledger</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-top">
+    <div>
+      <p class="kicker">Token Launch Radar &middot; Sealed snapshot</p>
+      <h1>The Ledger of Launches Not Yet Made</h1>
+      <p class="lede">Every protocol below records no token. The board ranks them by what a token
+      would be worth if the protocol's record stayed as it is &mdash; a fitted value from the
+      protocols whose tokens already trade, times a launch-readiness score from the
+      protocol's own figures. It never predicts whether or when a token is issued.</p>
+    </div>
+    <dl class="facts" id="facts"></dl>
+  </div>
+  <div class="chips" id="validation-chips"></div>
+</header>
+
+<section class="movers" aria-label="Top movers">
+  <h2>Top movers <span class="sub">fastest 7-day TVL growth on the board</span></h2>
+  <ol class="mover-list" id="movers"></ol>
+</section>
+
+<main>
+  <div class="controls">
+    <div class="tabs" role="tablist">
+      <button id="tab-board" class="tab active" type="button">Pre-token board</button>
+      <button id="tab-live" class="tab" type="button">Already trading</button>
+    </div>
+    <label class="search">Search <input id="search" type="search" placeholder="name or slug&hellip;" autocomplete="off"></label>
+    <label class="sort">Sort
+      <select id="sort">
+        <option value="rank">Rank</option>
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="growth">7-day growth</option>
+        <option value="readiness">Readiness</option>
+      </select>
+    </label>
+  </div>
+  <div class="chiprow" id="chips" aria-label="Filter by category"></div>
+  <p class="count" id="count"></p>
+
+  <div class="tablewrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+          <th class="num">Fitted</th><th class="num">Readiness</th><th class="num">Implied</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <table id="live-table" hidden>
+      <thead>
+        <tr>
+          <th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">Market cap</th><th class="num">7d</th><th>Note</th>
+        </tr>
+      </thead>
+      <tbody id="live-rows"></tbody>
+    </table>
+  </div>
+  <p class="hint">Click any row for the full model breakdown and the costed farm plan.</p>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="Protocol detail" hidden>
+  <button class="drawer-close" id="drawer-close" type="button">&times; Close</button>
+  <div id="drawer-body"></div>
+</aside>
+
+<section class="method">
+  <h2>How the number is made</h2>
+  <div class="method-grid">
+    <div>
+      <h3>1 &middot; The value curve</h3>
+      <p>On the traded peers, log<sub>10</sub>(market cap) is regressed on log<sub>10</sub>(TVL)
+      with a Huber robust fit on winsorized logs, fitted per category when the category holds
+      at least 8 traded peers, else per primary chain, else globally. A pre-token protocol's
+      <strong>fitted value</strong> is the curve's prediction at its own TVL. No name is ever
+      special-cased; the same curve scores every row.</p>
+      <p id="curve-line"></p>
+    </div>
+    <div>
+      <h3>2 &middot; Launch-readiness</h3>
+      <p>Readiness in (0, 1] multiplies the fitted value: tenure (how long the protocol has
+      run with no token, capped at 3 years), 7-day TVL momentum, and the launch rate of its
+      category &mdash; the share of that category's protocols whose token already trades,
+      computed from this same snapshot and smoothed toward the global rate.</p>
+      <p>Expected value = fitted value &times; readiness. The interval beside it is the
+      10th&ndash;90th percentile of 200 bootstrap refits of the protocol's curve group.</p>
+    </div>
+    <div>
+      <h3>3 &middot; Checked against the market</h3>
+      <p>The curve is validated on the traded peers themselves, before any board row is
+      scored. Leave-one-out refits each peer's group without it; walk-forward fits on the
+      older-listed half of peers and predicts the younger half.</p>
+      <dl class="valid" id="validation"></dl>
+    </div>
+  </div>
+  <p class="caveat">A protocol on this board records no token in the snapshot; that is not proof
+  it has none. Values are the entry's own claim, in dollars, from the snapshot's figures alone.
+  Farm plans cost real money and real time; check the protocol's own pages before you act.</p>
+</section>
+
+<footer>
+  <p>Token Launch Radar, model <span id="model-version"></span> &middot; snapshot as of
+  <span id="as-of"></span> &middot; watchlist floor $50,000,000 TVL &middot; board covers the
+  full 40-protocol watchlist plus the strongest pre-token protocols below the floor.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
